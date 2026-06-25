@@ -84,22 +84,39 @@ bool Game::makeMove(int row, int col) {
 bool Game::checkWinner(CellState mark) const {
     // TODO 4：
     // 判断横向、纵向、两条对角线是否有三个相同的 mark
-
+    for (int r = 0; r < BOARD_SIZE; r++)
+    {
+        if (board_.getCell(r, 0) == mark &&
+            board_.getCell(r, 1) == mark &&
+            board_.getCell(r, 2) == mark)
+            return true;
+    }
+    // 遍历三列
+    for (int c = 0; c < BOARD_SIZE; c++)
+    {
+        if (board_.getCell(0, c) == mark &&
+            board_.getCell(1, c) == mark &&
+            board_.getCell(2, c) == mark)
+            return true;
+    }
+    // 主对角线 (0,0)-(1,1)-(2,2)
+    if (board_.getCell(0, 0) == mark &&
+        board_.getCell(1, 1) == mark &&
+        board_.getCell(2, 2) == mark)
+        return true;
+    // 副对角线 (0,2)-(1,1)-(2,0)
+    if (board_.getCell(0, 2) == mark &&
+        board_.getCell(1, 1) == mark &&
+        board_.getCell(2, 0) == mark)
+        return true;
     return false;
 }
 
 void Game::switchPlayer() {
     // TODO 5：
     // 在 X 和 O 之间切换当前玩家
-}
-bool Board::isFull() const {
-    // 遍历棋盘，如果存在Empty则未满
-    for (const auto& row : grid_) {
-        for (CellState cell : row) {
-            if (cell == CellState::Empty) {
-                return false;
-            }
-        }
-    }
-    return true;
+    if (currentPlayer_ == CellState::X)
+        currentPlayer_ = CellState::O;
+    else
+        currentPlayer_ = CellState::X;
 }
